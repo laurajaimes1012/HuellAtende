@@ -50,11 +50,20 @@ HuellAtende/
 │   └── reportes.py
 │
 ├── docs/
-│   └── manual_usuario.md
+│   ├── README.md
+│   ├── manual_usuario.md
+│   ├── plan_versionado.md
+│   ├── informe_vision.md
+│   └── especificacion_requisitos.md
 │
 ├── images/
+│   └── logo_huellatende.png
 │
 ├── data/
+│   ├── Peticion.txt
+│   ├── Queja.txt
+│   ├── Reclamo.txt
+│   └── Sugerencia.txt
 │
 ├── README.md
 ├── LICENSE
@@ -284,7 +293,7 @@ Los cambios deben realizarse siguiendo obligatoriamente este orden:
 
 No es posible saltarse estados ni regresar a uno anterior. Si una solicitud ya está solucionada, no admite más cambios.
 
-Cuando una solicitud pasa al estado Solucionada, el sistema registra automáticamente la fecha de respuesta.
+Cuando una solicitud cambia al estado Solucionada, el sistema registra automáticamente la fecha de respuesta para utilizarla posteriormente en el cálculo de las estadísticas.
 
 ## 12. Módulo de administración
 
@@ -298,6 +307,7 @@ Este módulo permite acceder a las siguientes funcionalidades:
 3. Exportar estadísticas a archivo .txt
 4. Volver al menú principal
 ```
+Nota: El menú de administración se encuentra disponible desde el menú principal del programa. Actualmente, el sistema no implementa un mecanismo de autenticación mediante usuario y contraseña, por lo que cualquier persona que ejecute el programa puede acceder a estas opciones.
 
 ### 12.1. Consultar estadísticas
 
@@ -307,7 +317,7 @@ Al seleccionar la opción **1. Estadísticas**, el sistema procesa los registros
 2. **Cantidad de PQRS por tipo:** muestra cuántas peticiones, quejas, reclamos y sugerencias se han registrado.
 3. **Cantidad de solicitudes por tipo de mascota:** compara los registros relacionados con perros y gatos.
 4. **Campus con mayor cantidad de solicitudes:** identifica el campus que concentra el mayor número de PQRS.
-5. **Solicitudes activas próximas a vencer y vencidas:** identifica las solicitudes que todavía no están solucionadas y cuya fecha máxima de respuesta está próxima o ya se encuentra vencida.
+5. **Solicitudes activas próximas a vencer y vencidas:** identifica las solicitudes que todavía no están solucionadas y cuya fecha máxima de respuesta está próxima o ya se encuentra vencida (máx 5 dias).
 6. **Solicitudes activas más antiguas:** identifica las PQRS pendientes que llevan más tiempo registradas.
 
 Estas estadísticas permiten conocer el comportamiento de las solicitudes y apoyar el seguimiento de su atención.
